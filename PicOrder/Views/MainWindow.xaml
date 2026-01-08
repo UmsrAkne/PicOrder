@@ -11,8 +11,8 @@
     xmlns:system="clr-namespace:System;assembly=System.Runtime"
     xmlns:viewModels="clr-namespace:PicOrder.ViewModels"
     Title="{Binding Title}"
-    Width="525"
-    Height="350"
+    Width="1280"
+    Height="720"
     d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}"
     prism:ViewModelLocator.AutoWireViewModel="True"
     mc:Ignorable="d">
@@ -24,7 +24,7 @@
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition />
-                <RowDefinition />
+                <RowDefinition Height="250" />
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Image Grid.Row="0" Source="{Binding ElementName=ListBox, Path=SelectedItem, Converter={StaticResource PngPathToBitmapSourceConverter}}" />
