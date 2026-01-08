@@ -27,10 +27,27 @@
                 <RowDefinition />
             </Grid.RowDefinitions>
             <Image Grid.Row="0" />
-            <ListBox Grid.Row="1" ItemsSource="{Binding PngFilePaths}">
+            <ListBox
+                Grid.Row="1"
+                ItemsSource="{Binding PngFilePaths}"
+                SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}">
                 <i:Interaction.Behaviors>
                     <behaviors:DropPngFilesBehavior />
                 </i:Interaction.Behaviors>
+
+                <ListBox.InputBindings>
+                    <KeyBinding
+                        Key="Left"
+                        Command="{Binding MoveItemCommand}"
+                        CommandParameter="Left"
+                        Modifiers="Control" />
+                    <KeyBinding
+                        Key="Right"
+                        Command="{Binding MoveItemCommand}"
+                        CommandParameter="Right"
+                        Modifiers="Control" />
+                </ListBox.InputBindings>
+
                 <ListBox.ItemsPanel>
                     <ItemsPanelTemplate>
                         <StackPanel Orientation="Horizontal" />
