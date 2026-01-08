@@ -25,6 +25,7 @@
             <Grid.RowDefinitions>
                 <RowDefinition />
                 <RowDefinition />
+                <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
             <Image Grid.Row="0" />
             <ListBox
@@ -65,6 +66,15 @@
                     </DataTemplate>
                 </ListBox.ItemTemplate>
             </ListBox>
+
+            <StackPanel Grid.Row="2">
+                <Button
+                    Width="250"
+                    Margin="5"
+                    HorizontalAlignment="Right"
+                    Command="{Binding RenameFilesCommand}"
+                    Content="Rename by Current Order" />
+            </StackPanel>
         </Grid>
     </Grid>
 </Window>

@@ -23,6 +23,12 @@ namespace PicOrder.ViewModels
 
         public DelegateCommand<string> MoveItemCommand => new (MoveItem);
 
+        public DelegateCommand RenameFilesCommand => new DelegateCommand(() =>
+        {
+            var newList = PngRenameUtils.RenamePngFilesInListOrder(PngFilePaths);
+            SetPngFilePaths(newList);
+        });
+
         public void SetPngFilePaths(IEnumerable<string> paths)
         {
             PngFilePaths.Clear();
