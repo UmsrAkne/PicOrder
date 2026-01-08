@@ -31,6 +31,7 @@
             <ListBox
                 Grid.Row="1"
                 ItemsSource="{Binding PngFilePaths}"
+                PreviewKeyDown="ImageList_PreviewKeyDown"
                 SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}">
                 <i:Interaction.Behaviors>
                     <behaviors:DropPngFilesBehavior />
