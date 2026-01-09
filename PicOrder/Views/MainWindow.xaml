@@ -15,12 +15,13 @@
     Height="720"
     d:DataContext="{d:DesignInstance viewModels:MainWindowViewModel}"
     prism:ViewModelLocator.AutoWireViewModel="True"
+    Background="{StaticResource BackgroundBrush}"
     mc:Ignorable="d">
 
     <Window.Resources>
         <converters:PngPathToBitmapSourceConverter x:Key="PngPathToBitmapSourceConverter" />
     </Window.Resources>
-    <Grid>
+    <Grid Background="{StaticResource BackgroundBrush}">
         <Grid>
             <Grid.RowDefinitions>
                 <RowDefinition />
@@ -31,6 +32,7 @@
             <ListBox
                 x:Name="ListBox"
                 Grid.Row="1"
+                Background="{StaticResource BackgroundBrush}"
                 ItemsSource="{Binding PngFilePaths}"
                 PreviewKeyDown="ImageList_PreviewKeyDown"
                 SelectedIndex="{Binding SelectedIndex, Mode=TwoWay}">
